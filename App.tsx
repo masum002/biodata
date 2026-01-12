@@ -129,7 +129,7 @@ const App: React.FC = () => {
                 Arifur Rahman
               </h1>
               <h3 className="text-xl md:text-2xl text-slate-600 font-medium mb-6">
-                Senior Software Engineer
+                
               </h3>
               <p className="text-slate-600 text-lg leading-relaxed mb-8 max-w-2xl">
                 I am a visionary tech professional passionate about simplifying lives through technology. 
@@ -320,7 +320,7 @@ const App: React.FC = () => {
             <p className="text-sm font-medium">Detailed contact info is available upon request.</p>
           </div>
           <p className="text-slate-500 text-sm mb-4">
-            &copy; {new Date().getFullYear()} Arifur Rahman. All rights reserved.
+            &copy; {new Date().getFullYear()} Mahfujar Rahman. All rights reserved.
           </p>
           <div className="flex justify-center space-x-6">
             <a href="#" className="p-2 text-slate-400 hover:text-white transition-colors"><Facebook size={20} /></a>
@@ -330,7 +330,7 @@ const App: React.FC = () => {
         </div>
       </footer>
     </div>
-  );
+  );<title>Mahfuz Biodata</title>
 };
 
 export default App;
