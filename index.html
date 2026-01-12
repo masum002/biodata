@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Biodata | Arifur Rahman</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- React & Babel for In-Browser JSX -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // Reusable Section Heading Component
+        const SectionHeading = ({ title, subtitle }) => (
+            <div className="mb-10 text-center md:text-left">
+                <h2 className="text-3xl font-bold text-slate-800 tracking-tight">{title}</h2>
+                <div className="h-1.5 w-16 bg-blue-600 mt-2 rounded-full mx-auto md:mx-0"></div>
+                {subtitle && <p className="mt-4 text-slate-600 max-w-2xl">{subtitle}</p>}
+            </div>
+        );
+
+        const App = () => {
+            const [isScrolled, setIsScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => setIsScrolled(window.scrollY > 50);
+                window.addEventListener('scroll', handleScroll);
+                // Initialize Lucide icons
+                lucide.createIcons();
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const personalDetails = [
+                { label: 'Age', value: '21 Years', icon: 'calendar' },
+                { label: 'Height', value: "5' 11\"", icon: 'ruler' },
+                { label: 'Religion', value: 'Islam ', icon: 'heart' },
+                { label: 'Blood Group', value: 'B Positive (B+)', icon: 'droplets' },
+                { label: 'Location', value: 'Rangpur, Bangladesh', icon: 'map-pin' },
+                { label: 'Occupation', value: 'Entrepreneur', icon: 'briefcase' },
+            ];
+
+            return (
+                <div className="min-h-screen">
+                    {/* Navigation */}
+                    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 no-print ${
+                        isScrolled ? 'glass-nav shadow-sm py-3' : 'bg-transparent py-5'
+                    }`}>
+                        <div className="container mx-auto px-6 flex justify-between items-center">
+                            <a href="#" className="text-2xl font-bold text-blue-900 tracking-tighter">
+                                BIO<span className="text-blue-600">DATA</span>
+                            </a>
+                            <div className="hidden md:flex items-center space-x-8">
+                                <a href="#about" className="text-sm font-medium hover:text-blue-600 transition-colors">About</a>
+                                <a href="#personal" className="text-sm font-medium hover:text-blue-600 transition-colors">Details</a>
+                                <a href="#timeline" className="text-sm font-medium hover:text-blue-600 transition-colors">Career</a>
+                                <a href="#gallery" className="text-sm font-medium hover:text-blue-600 transition-colors">Gallery</a>
+                                <button onClick={() => window.print()} className="bg-blue-600 text-white px-5 py-2 rounded-full text-sm font-bold shadow-lg shadow-blue-200">
+                                    Download PDF
+                                </button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="about" className="pt-32 pb-20 bg-white">
+                        <div className="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                            <div className="w-64 h-64 md:w-80 md:h-80 relative">
+                                <div className="absolute inset-0 bg-blue-100 rounded-3xl rotate-6"></div>
+                                <img src="profile.jpg" 
+                                     className="relative z-10 w-full h-full object-cover rounded-3xl border-4 border-white shadow-2xl" />
+                            </div>
+                            <div className="flex-1 text-center md:text-left">
+                                <h1 className="text-5xl font-bold text-slate-900 mb-2">Md Mahfujar Rahman</h1>
+                                <p className="text-xl text-blue-600 font-semibold mb-6">Digital Entrepreneur</p>
+                                <p className="text-slate-600 text-lg leading-relaxed mb-8 max-w-2xl">
+                                    I am a professional Web Designer and Digital Marketer specializing in modern website design and digital growth strategies. My goal is to create engaging online experiences and help brands establish a strong and impactful digital presence..
+                                </p>
+                                <div className="flex flex-wrap justify-center md:justify-start gap-4 no-print">
+                                    <a href="mailto:mahfujar003@gmail.com" className="bg-slate-900 text-white px-8 py-3 rounded-full font-bold flex items-center shadow-xl">
+                                        <i data-lucide="mail" className="w-5 h-5 mr-2"></i> Contact Me
+                                    </a>
+                                    <a href="https://wa.me/8801860358100" className="bg-green-600 text-white px-8 py-3 rounded-full font-bold flex items-center shadow-xl">
+                                        <i data-lucide="message-circle" className="w-5 h-5 mr-2"></i> WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Personal Info */}
+                    <section id="personal" className="py-24 bg-slate-50">
+                        <div className="container mx-auto px-6">
+                            <SectionHeading title="Personal Information" subtitle="Key identity details and background." />
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {personalDetails.map((d, i) => (
+                                    <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center space-x-4">
+                                        <div className="p-3 bg-blue-50 text-blue-600 rounded-xl">
+                                            <i data-lucide={d.icon} className="w-6 h-6"></i>
+                                        </div>
+                                        <div>
+                                            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{d.label}</p>
+                                            <p className="text-lg font-bold text-slate-800">{d.value}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Gallery */}
+                    <section id="gallery" className="py-24 bg-white">
+                        <div className="container mx-auto px-6">
+                            <SectionHeading title="Photo Gallery" />
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {[1,2,3,4,5,6].map(n => (
+                                    <div key={n} className="group relative aspect-[4/3] overflow-hidden rounded-3xl bg-slate-200">
+                                        <img src={`https://picsum.photos/seed/${n+10}/800/600`} 
+                                             className="w-full h-full object-cover transition duration-500 group-hover:scale-110" />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-12 bg-slate-900 text-white text-center">
+                        <div className="flex justify-center items-center space-x-2 text-blue-400 mb-4">
+                            <i data-lucide="lock" className="w-4 h-4"></i>
+                            <p className="text-sm">Confidential: Detailed info available on request.</p>
+                        </div>
+                        <p className="text-slate-500">&copy; 2024. Built for Professionalism.</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
